@@ -1,0 +1,268 @@
+/* GENERAL SETTINGS */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f7fb;
+  color: #1e293b;
+  line-height: 1.6;
+}
+
+/* NAVIGATION */
+.navbar {
+  background: #ffffff;
+  padding: 20px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: #123c75;
+}
+
+.logo span {
+  color: #2878df;
+}
+
+.navbar nav {
+  display: flex;
+  gap: 30px;
+}
+
+.navbar nav a {
+  text-decoration: none;
+  color: #475569;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.navbar nav a:hover {
+  color: #2878df;
+}
+
+/* =================================
+   STUDENT DETAILS PAGE
+================================= */
+
+.details-container {
+  width: 90%;
+  max-width: 950px;
+  margin: 50px auto;
+}
+
+/* PAGE HEADING */
+
+.details-heading {
+  margin-bottom: 25px;
+}
+
+.details-label {
+  color: #2878df;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.details-heading h1 {
+  color: #123c75;
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.details-heading > p:last-child {
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* PROFILE CARD */
+
+.student-profile {
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+}
+
+/* PROFILE HEADER */
+
+.profile-header {
+  background: linear-gradient(120deg, #123c75, #2878df);
+  color: white;
+  padding: 35px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.profile-avatar {
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  background: white;
+  color: #123c75;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.profile-header h2 {
+  font-size: 24px;
+  margin-bottom: 5px;
+}
+
+.profile-header p {
+  color: #dbeafe;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+/* LEVEL BADGE */
+
+.level-badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* STUDENT INFORMATION */
+
+.profile-information {
+  padding: 35px;
+}
+
+.profile-information h3 {
+  color: #123c75;
+  font-size: 19px;
+  margin-bottom: 25px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* INFORMATION GRID */
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.detail-item {
+  padding: 15px;
+  background: #f8fafc;
+  border-radius: 8px;
+  border-left: 3px solid #2878df;
+}
+
+.detail-item span {
+  display: block;
+  color: #64748b;
+  font-size: 12px;
+  margin-bottom: 7px;
+}
+
+.detail-item strong {
+  display: block;
+  color: #1e293b;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+/* PROFILE ACTIONS */
+
+.profile-actions {
+  padding: 20px 35px;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.back-btn,
+.home-btn {
+  text-decoration: none;
+  padding: 12px 20px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.back-btn {
+  background: #eaf2ff;
+  color: #123c75;
+}
+
+.back-btn:hover {
+  background: #dbeafe;
+}
+
+.home-btn {
+  background: #2878df;
+  color: white;
+}
+
+.home-btn:hover {
+  background: #123c75;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+  .details-container {
+    width: 92%;
+    margin: 30px auto;
+  }
+
+  .details-heading h1 {
+    font-size: 25px;
+  }
+
+  .profile-header {
+    padding: 25px 18px;
+    gap: 15px;
+  }
+
+  .profile-avatar {
+    width: 65px;
+    height: 65px;
+    font-size: 22px;
+  }
+
+  .profile-header h2 {
+    font-size: 19px;
+  }
+
+  .profile-information {
+    padding: 22px 18px;
+  }
+
+  .details-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .profile-actions {
+    padding: 20px 18px;
+    flex-direction: column;
+  }
+
+  .profile-actions a {
+    text-align: center;
+  }
+}

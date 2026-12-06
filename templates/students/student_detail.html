@@ -1,0 +1,105 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Student Details | Student Portal</title>
+
+    <link rel="stylesheet" href="{% static 'css/detail.css' %}" />
+  </head>
+
+  <body>
+    <header class="navbar">
+      <div class="logo">Student<span>Portal</span></div>
+
+      <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'student_list' %}">Students</a>
+        <a href="/admin/">Admin</a>
+      </nav>
+    </header>
+
+    <main class="details-container">
+      <div class="details-heading">
+        <p class="details-label">STUDENT RECORD</p>
+        <h1>Student Information</h1>
+        <p>View the complete information of this registered student.</p>
+      </div>
+
+      <section class="student-profile">
+        <div class="profile-header">
+          <div class="profile-avatar">
+            {{ student.first_name|first|upper }}{{ student.last_name|first|upper
+            }}
+          </div>
+
+          <div>
+            <h2>{{ student.first_name }} {{ student.last_name }}</h2>
+            <p>{{ student.matric_number }}</p>
+            <span class="level-badge">{{ student.level }}</span>
+          </div>
+        </div>
+
+        <div class="profile-information">
+          <h3>Personal Information</h3>
+
+          <div class="details-grid">
+            <div class="detail-item">
+              <span>First Name</span>
+              <strong>{{ student.first_name }}</strong>
+            </div>
+
+            <div class="detail-item">
+              <span>Last Name</span>
+              <strong>{{ student.last_name }}</strong>
+            </div>
+
+            <div class="detail-item">
+              <span>Matric Number</span>
+              <strong>{{ student.matric_number }}</strong>
+            </div>
+
+            <div class="detail-item">
+              <span>Email Address</span>
+              <strong>{{ student.email }}</strong>
+            </div>
+
+            <div class="detail-item">
+              <span>Phone Number</span>
+              <strong>{{ student.phone }}</strong>
+            </div>
+
+            <div class="detail-item">
+              <span>Gender</span>
+              <strong>{{ student.gender }}</strong>
+            </div>
+
+            <div class="detail-item">
+              <span>Department</span>
+              <strong>{{ student.department }}</strong>
+            </div>
+
+            <div class="detail-item">
+              <span>Academic Level</span>
+              <strong>{{ student.level }}</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-actions">
+          <a href="{% url 'student_list' %}" class="back-btn">
+            ← Back to Student List
+          </a>
+
+          <a href="{% url 'home' %}" class="home-btn"> Go to Dashboard </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Student Registration System. All Rights Reserved.</p>
+    </footer>
+  </body>
+</html>

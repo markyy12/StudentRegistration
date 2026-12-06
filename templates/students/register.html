@@ -1,0 +1,52 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Register Student | Student Portal</title>
+
+    <link rel="stylesheet" href="{% static 'css/register.css' %}" />
+  </head>
+
+  <body>
+    <header class="navbar">
+      <div class="logo">Student<span>Portal</span></div>
+
+      <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'student_list' %}">Students</a>
+        <a href="/admin/">Admin</a>
+      </nav>
+    </header>
+
+    <main class="registration-container">
+      <div class="form-heading">
+        <span class="form-icon">🎓</span>
+        <h1>Student Registration</h1>
+        <p>Complete the form below to register a new student.</p>
+      </div>
+
+      <div class="registration-card">
+        {% if messages %} {% for message in messages %}
+        <div class="message">{{ message }}</div>
+        {% endfor %} {% endif %}
+
+        <form method="POST">
+          {% csrf_token %}
+
+          <div class="form-fields">{{ form.as_p }}</div>
+
+          <button type="submit" class="submit-btn">Register Student →</button>
+        </form>
+
+        <div class="back-link">
+          <a href="{% url 'home' %}">← Back to Dashboard</a>
+        </div>
+      </div>
+
+      <p class="form-footer">Student Registration System &copy; 2026</p>
+    </main>
+  </body>
+</html>
